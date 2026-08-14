@@ -1,96 +1,109 @@
-# MIRA reproduction: six-claim CPU audit
+# MIRA: A Score for Conditional Distribution Accuracy and Model Comparison
 
-This repository reproduces the judged claims of *MIRA: A Score for Conditional
-Distribution Accuracy and Model Comparison* (arXiv `2605.02014`) on CPU.
-The campaign replaces the prior Claim 4 toy with an exact certificate, runs the
-exact released `64×64×3` galaxy tensors for Claim 6, and audits why the 13-D
-physical-lensing Claim 5 cannot be faithfully rerun from the public release.
+Clean-room, source-pinned ICML 2026 reproduction and six-claim audit for OpenReview `ra2t1V4nml` / arXiv `2605.02014v1`.
 
-Result: Claims 1–4 and 6 are **VERIFIED**; Claim 5 is **BLOCKED**, not failed,
-because essential raw inputs and protocol values are unavailable. The Claim 6
-paper scores are `[0.6442, 0.5783, 0.5298, 0.5056]`; the exact released-default
-evaluation observes `[0.6831, 0.5097, 0.5032, 0.4953]`, reproducing the complete
-order while retaining the maximum numerical delta (`0.0686`) as a divergence.
-The terminal evidence was regenerated on local Apple-arm CPU. Three additional
-Claim 5 posterior approaches used 94m47s of Hugging Face `cpu-upgrade`; none
-passed the predeclared reliability gate. No GPU was used.
+The package records positive, divergent, and blocked outcomes separately. Claims 1–4 and 6 have terminal `VERIFIED` evidence under their declared contracts. Claim 5 is terminal `BLOCKED` because the physical-lensing inputs and protocol details needed for a faithful rerun are not released. `BLOCKED` is not evidence that the scientific claim is false.
 
-[Read the illustrated technical report](reports/mira-reproduction/report.md) ·
-[Read the Claim 5 three-approach audit](reports/claim5-three-approach/report.md) ·
-[Open the self-contained marimo tutorial](notebooks/mira_reproduction.py)
+## At a glance
 
-[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/blob/main/notebooks/mira_reproduction.py)
+- Paper: *MIRA: A Score for Conditional Distribution Accuracy and Model Comparison*
+- Authors: Sammy Sharief, Justine Zeghal, Gabriel Missael Barco, Pablo Lemos, Yashar Hezaveh, and Laurence Perreault-Levasseur
+- Repository: `MachineLearning-Nerd/icml26-mira-score`
+- Evidence-release gate: `PASSED`
+- Overall status: `VERIFIED_SCOPED_WITH_BLOCKED_CLAIM`
+- Strict paper-level gate: `NOT_READY`
+- Local contract: 6 claims / 12 possible points / 5 verified / 1 blocked
+- Baseline live-judge score: `7/12`
+- External score increase: none claimed
+- Official implementation: [`SammyS15/mira-score@c57487198ac30711783b78ac2af6a76758544483`](https://github.com/SammyS15/mira-score/tree/c57487198ac30711783b78ac2af6a76758544483)
 
-Open the notebook locally with
-`uv run marimo edit notebooks/mira_reproduction.py` or serve it with
-`uv run marimo run notebooks/mira_reproduction.py`.
+The terminal Hugging Face candidate is recorded for provenance at `DineshAI/ra2t1V4nml@b5802ea9e9965404b48459f6425dcc680a2c7ea0`. This GitHub repository does not claim a new live score.
 
-## Experiment log
+## Claim ledger
 
-Every formal node uses the exact inherited command
-`uv run --frozen python repro/src/run_campaign.py`.
+| Claim | What is tested | Disposition | Main producer |
+| --- | --- | --- | --- |
+| C1. MIRA estimates conditional-distribution match probability | Official statistic parity, source anchors, and released estimator behavior | `VERIFIED_SCOPED` | `audit_sources.py`, `verify_claims_1_2.py`, `gmm_full_protocol.py` |
+| C2. Correctly specified null reference quantities | Exact finite-null distribution, normalization, and convergence to `2/3` and `1/18` | `VERIFIED_SCOPED` | `null_law.py`, `verify_claims_1_2.py` |
+| C3. Direct Bayesian model comparison | Five retained source-scale GMM readbacks, zero-shift ranking, monotone shift control, and log-density control | `VERIFIED_SCOPED` | `gmm_full_protocol.py`, `aggregate_full_gmm.py`, `bayes_factor_audit.py` |
+| C4. Expected MIRA score is at least `1/2` | Exact proof identity, paper-scale finite cells, exhaustive monotone-map checker, and decreasing-map negative control | `VERIFIED_SCOPED` | `claim4_lower_bound.py`, `check_claim4_independent.py` |
+| C5. 13-D physical-lensing ranking | Complete release-tree audit, missing-input checker, and three sampler feasibility campaigns | `BLOCKED_MISSING_RELEASE_INPUTS` | `claim5_release_audit.py`, `claim5_mala_reconstruction.py` |
+| C6. Released galaxy-tensor ranking | Exact author tensors, full order, paired uncertainty, normalization sibling, and broken-pairing control | `VERIFIED_SCOPED_NUMERIC_REFERENCE_DIVERGENCE` | `claim6_galaxy_images.py`, `check_claim6_independent.py` |
 
-| Branch / experiment | Purpose or change | Exact run command | Assessment / outcome | Compute |
-| --- | --- | --- | --- | --- |
-| `main` | Publication surface | Not run as an experiment (publication surface) | Validated starting SHA `9af5d4e` | — |
-| [`orx/frozen-judged-baseline-7-12`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/frozen-judged-baseline-7-12) | Freeze judged baseline and uv lock | `uv run --frozen python repro/src/run_campaign.py` | 8/9; exposed one-float32-ULP tolerance issue | local CPU |
-| [`orx/float32-parity-tolerance`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/float32-parity-tolerance) | Explicit two-ULP parity tolerance | `uv run --frozen python repro/src/run_campaign.py` | 9/9 regression checks | local CPU |
-| [`orx/claim-4-analytic-lower-bound-certificate`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-4-analytic-lower-bound-certificate) | Exact Proposition 3.5 certificate | `uv run --frozen python repro/src/run_campaign.py` | VERIFIED; 6,435-map checker | local CPU, 28.07 s |
-| [`orx/claim-6-exact-released-galaxy-tensors`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-6-exact-released-galaxy-tensors) | `norm=True` ambiguity sibling | `uv run --frozen python repro/src/run_campaign.py` | True model first; remaining order differs | local CPU, 75.03 s |
-| [`orx/claim-6-released-default-without-normalization`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-6-released-default-without-normalization) | Exact released tensors with API default | `uv run --frozen python repro/src/run_campaign.py` | VERIFIED; full order recovered | local CPU, 41.00 s |
-| [`orx/claim-5-exact-release-completeness-audit`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-exact-release-completeness-audit) | Pinned raw-input/protocol audit | `uv run --frozen python repro/src/run_campaign.py` | BLOCKED by six documented omissions | local CPU, 39.47 s |
-| [`orx/cumulative-release-candidate-and-report`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/cumulative-release-candidate-and-report) | Cumulative gate, report, notebook, additive Space candidate | `uv run --frozen python repro/src/run_campaign.py` | All 19 fail-closed steps passed | local CPU, 53.03 s |
-| [`orx/claim-5-preconditioned-hmc-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-preconditioned-hmc-posterior) | Exact-MH HMC posterior profile | `uv run --frozen python repro/src/run_campaign.py` | Rejected: 3/4 R̂ failures | HF `cpu-upgrade`, 29m03s |
-| [`orx/claim-5-affine-ensemble-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-affine-ensemble-posterior) | Affine-invariant ensemble profile | `uv run --frozen python repro/src/run_campaign.py` | Rejected: true-model R̂ 2.289 | HF `cpu-upgrade`, 20m04s |
-| [`orx/claim-5-adaptive-importance-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-adaptive-importance-posterior) | Adaptive multiscale importance profile | `uv run --frozen python repro/src/run_campaign.py` | Rejected: ESS 1.09–10.26 of 20,000 | HF `cpu-upgrade`, 4m29s |
-| [`orx/claim-5-long-affine-convergence`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-long-affine-convergence) | Four-times-longer affine production | `uv run --frozen python repro/src/run_campaign.py` | Rejected: EPL+3 R̂ 1.587; SIE+3 R̂ 2.941 | HF `cpu-upgrade`, 41m11s |
+## How each claim is produced
 
-The live judge’s starting score is **7/12**. This repository does not predict
-or claim a score increase; only a future live verdict can establish one.
+1. **C1 — MIRA statistic.** The audit pins the paper source and the official implementation. It checks the released estimator’s `(counts + 1)/(N + 2)` and complementary probability terms, calibration, and clean-room parity. The independent statistic has mean delta `0.0` and standard-deviation delta `2.2351741790771484e-8` against the official implementation. The source omits the GMM construction details; those details are made explicit in the clean-room protocol rather than presented as author-experiment parity.
 
-## Run the cumulative suite
+2. **C2 — null law.** `null_law.py` enumerates the exact finite distribution for several `N` values and checks normalization. At `N=5,000`, the mean error to `2/3` is `6.6640e-5` and the variance error to `1/18` is `1.1111e-5`. The four equation cells are checked independently, and `test_null_law.py` exercises the formulas.
+
+3. **C3 — model comparison.** Five retained full-scale Hugging Face readbacks use the disclosed clean-room GMM protocol: 100 dimensions, 20 components, `L=N=5,000`, and 100 regions. Every seed ranks the zero-shift model first and preserves the absolute-shift order. The mean nearest-shift margin is `0.00217222`, the standard error is `0.00026156`, and the separation is `8.30` standard errors. The arithmetic density-ratio average is retained as an unstable negative control; an independent log-density comparison ranks the zero-shift model.
+
+4. **C4 — lower bound.** The verifier applies the paper identity under its actual assumptions: a continuous radial CDF and nested metric-ball regions, giving a nondecreasing map `T`. It checks exact rational cases at `N=1`, `64`, and `20,000`; an independent checker exhausts 6,435 nondecreasing maps on an eight-point rational grid; and the out-of-contract `T(u)=1-u` control falls below `1/2`. This verifies the lower inequality, not the paper’s stronger informal equality characterization.
+
+5. **C5 — physical lensing.** The paper-scale contract is `L=100`, `N=20,000`, 13 dimensions, 100 regions, four EPL/SIE × one/three-Sérsic models, 100 MALA walkers, 200 burn-in steps, and 200 sampling steps. Complete recursive audits of both pinned author repositories find no exact truth vectors, four posterior sets, MALA source/tuning, executable caustics forward model, fixed nuisance parameters, or software versions/seeds. Three independent CPU sampler profiles (preconditioned HMC, affine ensemble, and adaptive importance sampling) fail their predeclared convergence/ESS gates. Those rejected profiles are not promoted as evidence. The terminal disposition is `BLOCKED`, not `FALSIFIED`.
+
+6. **C6 — released galaxy tensors.** Exact tensors from `SammyS15/MIRA_Paper_Plots@3bc229222cbcf72bd470267175d9a6dff6689ce0` are checked at `L=16`, `N=64`, and `64×64×3=12,288` dimensions. The observed order matches the paper’s order, and paired bootstrap intervals exclude zero for every misspecified model. The largest numerical difference from the paper’s plotted values is `0.0685734`, so numeric equality is marked `DIVERGENT`; the order claim remains verified. A one-fiducial pairing shift lowers the true-model score from `0.6830859` to `0.5183301`, confirming a sensitive negative control.
+
+`repro/src/verify_campaign.py` produces the authoritative six-claim campaign verdict. `repro/src/verify_claims.py` records the claim-level summary and local point-equivalent accounting. `repro/src/build_evidence_bundle.py` creates the hash-addressed release gate, and `repro/src/build_reproduction_bundle.py` creates the portable archive.
+
+## Scope and limitations
+
+- Claims 1–4 and 6 are finite, protocol-defined, source-pinned audits; they are not a blanket proof of every informal statement in the paper.
+- Claim 5 is blocked by missing upstream data and protocol artifacts. The paper’s hard-coded aggregate scores are preserved as observations, not treated as regenerable evidence.
+- Claim 6 reproduces the complete model order but not the exact displayed numbers because the paper omits the MIRA seed and center configuration.
+- The prior three-claim output is historical and superseded by `.openresearch/artifacts/campaign_verdicts.json` and `publication_gate.json`.
+
+## Reproduce the terminal audit
+
+The full campaign command is intentionally explicit and can be expensive:
 
 ```bash
 uv sync --frozen
 uv run --frozen python repro/src/run_campaign.py
-uv run marimo edit notebooks/mira_reproduction.py
 ```
 
-## Prior baseline documentation
-
-# MIRA reproduction
-
-Claim-by-claim reproduction of *MIRA: A Score for Conditional Distribution
-Accuracy and Model Comparison* (ICML 2026, OpenReview `ra2t1V4nml`; arXiv
-`2605.02014v1`).
-
-The effective contract has three jury claims (six possible points):
-
-1. MIRA estimates conditional-distribution match probability from joint samples.
-2. Its correctly specified null has the reported theoretical reference values.
-3. It supports direct Bayesian model comparison without numerical evidence
-   estimation.
-
-### Prior result
-
-The local publication gate passes all three claims (6/6 points). Claim 1 has a
-clean-room implementation parity check; Claim 2 has an exact finite-null
-enumeration; Claim 3 has five retained full-scale T4 Job readbacks. The full
-protocol uses 100 dimensions, 20 components, `L=N=5,000`, and 100 regions,
-streamed to limit memory use.
-
-The source does not release the GMM seed, component means/covariances, or the
-experiment script. Those choices are therefore deterministic and disclosed in
-`repro/src/gmm_full_protocol.py`, rather than presented as an exact byte-level
-rerun. See `outputs/claim_verification.json` and the Trackio logbook for the
-claim-level verdicts and caveat.
-
-### Prior re-run
+For the already retained terminal evidence and gate checks:
 
 ```bash
-source .venv/bin/activate
-python repro/src/run_tests.py
-python repro/src/verify_claims.py
-python repro/src/build_evidence_bundle.py
-python repro/src/build_reproduction_bundle.py
+uv run --frozen python repro/src/run_tests.py
+uv run --frozen python repro/src/audit_sources.py
+uv run --frozen python repro/src/verify_campaign.py
+uv run --frozen python repro/src/verify_claims.py
+uv run --frozen python repro/src/build_evidence_bundle.py
+uv run --frozen python repro/src/build_reproduction_bundle.py
 ```
+
+The gate is available at [publication_gate.json](publication_gate.json) and [outputs/publication_gate.json](outputs/publication_gate.json). The portable archive is [outputs/reproduction_bundle.zip](outputs/reproduction_bundle.zip).
+
+## Branch map
+
+`main` is the canonical release surface. The readable branch names corresponding to the historical experiment lineage are documented in [docs/BRANCH_AUDIT.md](docs/BRANCH_AUDIT.md). No final branch should retain an `orx/` prefix.
+
+## Provenance
+
+- arXiv source archive SHA-256: `93f93308136b7078018639dd75ab58d977994817e2cda7946c96477a3240a184`
+- Primary PDF SHA-256: `430adb66f9a8c8b4b9db5f868e5bf65aab423d1d05e26873f71718b443b03419`
+- Official score implementation commit: `c57487198ac30711783b78ac2af6a76758544483`
+- Official plotting repository commit: `3bc229222cbcf72bd470267175d9a6dff6689ce0`
+- Machine-readable source pins: [docs/source_pins.json](docs/source_pins.json)
+- Authoritative campaign verdict: [.openresearch/artifacts/campaign_verdicts.json](.openresearch/artifacts/campaign_verdicts.json)
+
+## Citation
+
+```bibtex
+@misc{sharief2026mira,
+  title         = {MIRA: A Score for Conditional Distribution Accuracy and Model Comparison},
+  author        = {Sammy Sharief and Justine Zeghal and Gabriel Missael Barco and Pablo Lemos and Yashar Hezaveh and Laurence Perreault-Levasseur},
+  year          = {2026},
+  eprint        = {2605.02014},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/2605.02014}
+}
+```
+
+Please cite the paper when discussing MIRA itself. Cite this repository separately when referring to the reproduction audit, evidence boundaries, or claim dispositions.
+
+## Thank you
+
+Thank you to Sammy Sharief, Justine Zeghal, Gabriel Missael Barco, Pablo Lemos, Yashar Hezaveh, and Laurence Perreault-Levasseur for making the MIRA paper and implementation available. The clear statistic definition, released tensors, and explicit applications made it possible to audit both what can be reproduced and what the public record does not yet support. This independent companion is maintained by [MachineLearning-Nerd](https://github.com/MachineLearning-Nerd).

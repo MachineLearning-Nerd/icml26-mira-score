@@ -1,4 +1,4 @@
-"""Fail-closed source/protocol audit for the three MIRA claims."""
+"""Fail-closed source and protocol audit for the MIRA claim campaign."""
 
 from __future__ import annotations
 

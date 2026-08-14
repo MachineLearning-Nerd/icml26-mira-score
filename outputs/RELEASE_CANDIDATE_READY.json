@@ -1,0 +1,129 @@
+{
+  "claim_summary": {
+    "C1": {
+      "maximum_mean_delta": 0.0,
+      "official_implementation_commit": "c57487198ac30711783b78ac2af6a76758544483",
+      "producer": "repro/src/audit_sources.py + repro/src/verify_claims.py",
+      "standard_deviation_delta": 2.2351741790771484e-08,
+      "status": "VERIFIED_SCOPED"
+    },
+    "C2": {
+      "finite_null_n": 5000,
+      "mean_error": 6.664001066236658e-05,
+      "producer": "repro/src/null_law.py + repro/src/verify_claims.py",
+      "status": "VERIFIED_SCOPED",
+      "variance_error": 1.1111109334750735e-05
+    },
+    "C3": {
+      "all_absolute_shift_monotone": true,
+      "all_zero_shift_best": true,
+      "full_scale_readbacks": 5,
+      "nearest_shift_margin": 0.002172219753265381,
+      "nearest_shift_sem": 0.0002615565799389145,
+      "nearest_shift_sigma": 8.304970778302325,
+      "producer": "repro/src/gmm_full_protocol.py + repro/src/aggregate_full_gmm.py",
+      "status": "VERIFIED_SCOPED"
+    },
+    "C4": {
+      "independent_monotone_maps": 6435,
+      "negative_control_passed": true,
+      "paper_scale_cells": [
+        1,
+        64,
+        20000
+      ],
+      "producer": "repro/src/claim4_lower_bound.py + repro/src/check_claim4_independent.py",
+      "status": "VERIFIED_SCOPED",
+      "verifier_verdict": "VERIFIED"
+    },
+    "C5": {
+      "interpretation": "BLOCKED is not evidence that the scientific claim is false.",
+      "missing_requirements": [
+        "truth_parameters_L100_d13",
+        "four_posterior_sets_100x20000x13",
+        "mala_sampler_source_and_tuning",
+        "caustics_forward_model_source",
+        "all_fixed_forward_parameters",
+        "software_versions_and_random_seeds"
+      ],
+      "producer": "repro/src/claim5_release_audit.py + repro/src/claim5_mala_reconstruction.py",
+      "sampler_profiles_rejected": 3,
+      "status": "BLOCKED_MISSING_RELEASE_INPUTS",
+      "verifier_verdict": "BLOCKED"
+    },
+    "C6": {
+      "broken_pairing_negative_control_drop": 0.16475585937500004,
+      "maximum_absolute_paper_delta": 0.0685734375,
+      "observed_order_matches_paper": true,
+      "producer": "repro/src/claim6_galaxy_images.py + repro/src/check_claim6_independent.py",
+      "protocol": {
+        "L": 16,
+        "N": 64,
+        "dimensions": 12288,
+        "regions": 100
+      },
+      "status": "VERIFIED_SCOPED_NUMERIC_REFERENCE_DIVERGENCE",
+      "verifier_verdict": "VERIFIED"
+    }
+  },
+  "claim_verification_sha256": "1a67df8a4bdaab865626166dc37cd3736184e899d3a31895ba734ab29c54d88f",
+  "evidence_bundle_sha256": "edd3cbd740d10c4fc6692039ad686f3f21e8778b104fab5355768ba7ffb38d03",
+  "gate": {
+    "evidence_release": "PASSED",
+    "overall_status": "VERIFIED_SCOPED_WITH_BLOCKED_CLAIM",
+    "strict_paper_gate": "NOT_READY"
+  },
+  "live_contract": {
+    "baseline_judged_score": "7/12",
+    "blocked_claims": 1,
+    "claim_count": 6,
+    "external_score_claimed": false,
+    "local_evidence_points": 10,
+    "official_score": null,
+    "points_possible": 12,
+    "score_increase_claimed": false,
+    "verified_claims": 5
+  },
+  "paper": {
+    "arxiv_id": "2605.02014v1",
+    "authors": [
+      "Sammy Sharief",
+      "Justine Zeghal",
+      "Gabriel Missael Barco",
+      "Pablo Lemos",
+      "Yashar Hezaveh",
+      "Laurence Perreault-Levasseur"
+    ],
+    "openreview_id": "ra2t1V4nml",
+    "title": "MIRA: A Score for Conditional Distribution Accuracy and Model Comparison"
+  },
+  "provenance": {
+    "arxiv_source_sha256": "93f93308136b7078018639dd75ab58d977994817e2cda7946c96477a3240a184",
+    "official_commit": "c57487198ac30711783b78ac2af6a76758544483",
+    "official_repository": "https://github.com/SammyS15/mira-score",
+    "primary_pdf_sha256": "430adb66f9a8c8b4b9db5f868e5bf65aab423d1d05e26873f71718b443b03419"
+  },
+  "publication": {
+    "baseline_judged_score": "7/12",
+    "published_revision": "b5802ea9e9965404b48459f6425dcc680a2c7ea0",
+    "score_increase_claimed": false,
+    "target_space_id": "DineshAI/ra2t1V4nml"
+  },
+  "repository": {
+    "default_branch": "main",
+    "original_name": "icml26-repro-ra2t1V4nml-mira-score",
+    "owner": "MachineLearning-Nerd",
+    "target_name": "icml26-mira-score"
+  },
+  "schema_version": 2,
+  "verification": {
+    "all_claims_complete": true,
+    "blocked_claims": 1,
+    "claim_count": 6,
+    "earned_points": 10,
+    "falsified_claims": 0,
+    "points_possible": 12,
+    "tests_passed": true,
+    "verified_claims": 5
+  }
+}

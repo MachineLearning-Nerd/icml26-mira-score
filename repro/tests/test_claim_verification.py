@@ -9,4 +9,6 @@ def test_all_claims_gate() -> None:
     subprocess.run([sys.executable, "repro/src/verify_claims.py"], cwd=root, check=True)
     payload = json.loads((root / "outputs" / "claim_verification.json").read_text())
     assert payload["all_claims_complete"]
-    assert payload["earned_points"] == 6
+    assert payload["earned_points"] == 10
+    assert payload["verified_claims"] == 5
+    assert payload["blocked_claims"] == 1

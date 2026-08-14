@@ -52,10 +52,10 @@ uv run --frozen python repro/src/run_campaign.py
 
 | Branch | Purpose | Commit | Run | Runtime |
 |---|---|---|---|---:|
-| [`orx/claim-5-preconditioned-hmc-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-preconditioned-hmc-posterior) | HMC approach | `e42145d` | `22455468-68ec-41a5-b33c-31105aedaaf7` | 29m03s |
-| [`orx/claim-5-affine-ensemble-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-affine-ensemble-posterior) | Affine approach | `87a180b` | `aa069fc8-1c3f-4844-bfd7-cb52b96bc7c3` | 20m04s |
-| [`orx/claim-5-adaptive-importance-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-adaptive-importance-posterior) | Importance approach | `f40d463` | `df87791a-6d5f-4de9-a71a-1ac7f158a1b2` | 4m29s |
-| [`orx/claim-5-long-affine-convergence`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-long-affine-convergence) | Longer affine convergence test | `b26eb9a` | `cdaf1dce-41a0-48e0-9561-87a2a51881a7` | 41m11s |
+| [`experiment/claim-5-preconditioned-hmc`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-preconditioned-hmc) | HMC approach | `e42145d` | `22455468-68ec-41a5-b33c-31105aedaaf7` | 29m03s |
+| [`experiment/claim-5-affine-ensemble`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-affine-ensemble) | Affine approach | `87a180b` | `aa069fc8-1c3f-4844-bfd7-cb52b96bc7c3` | 20m04s |
+| [`experiment/claim-5-adaptive-importance`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-adaptive-importance) | Importance approach | `f40d463` | `df87791a-6d5f-4de9-a71a-1ac7f158a1b2` | 4m29s |
+| [`experiment/claim-5-long-affine`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-long-affine) | Longer affine convergence test | `b26eb9a` | `cdaf1dce-41a0-48e0-9561-87a2a51881a7` | 41m11s |
 
 All cumulative checks for Claims 1–4 and 6 passed on the long-affine branch.
 The nonzero job statuses are intentional fail-closed verifier outcomes, not

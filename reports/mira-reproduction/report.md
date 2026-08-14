@@ -137,14 +137,14 @@ evaluation, and limitations under `.openresearch/artifacts/`.
 
 | Experiment branch | Purpose | Outcome | Formal local runtime |
 | --- | --- | --- | ---: |
-| [`claim-4-analytic-lower-bound-certificate`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-4-analytic-lower-bound-certificate) | Exact lower-bound proof/checker | VERIFIED | 28.07 s |
-| [`claim-6-exact-released-galaxy-tensors`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-6-exact-released-galaxy-tensors) | `norm=True` ambiguity sibling | Failed remaining-order gate | 75.03 s |
-| [`claim-6-released-default-without-normalization`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-6-released-default-without-normalization) | Exact author tensors, released default | VERIFIED | 41.00 s |
-| [`claim-5-exact-release-completeness-audit`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-exact-release-completeness-audit) | Pinned release audit | BLOCKED | 39.47 s |
-| [`claim-5-preconditioned-hmc-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-preconditioned-hmc-posterior) | Exact-MH HMC profile | Rejected convergence gate | 29m03s HF CPU |
-| [`claim-5-affine-ensemble-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-affine-ensemble-posterior) | Affine ensemble profile | Rejected convergence gate | 20m04s HF CPU |
-| [`claim-5-adaptive-importance-posterior`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-adaptive-importance-posterior) | Adaptive importance profile | Rejected ESS/weight gate | 4m29s HF CPU |
-| [`claim-5-long-affine-convergence`](https://github.com/MachineLearning-Nerd/icml26-repro-ra2t1V4nml-mira-score/tree/orx/claim-5-long-affine-convergence) | Extended affine profile | Rejected convergence gate | 41m11s HF CPU |
+| [`claim-4-lower-bound`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/audit/claim-4-lower-bound) | Exact lower-bound proof/checker | VERIFIED | 28.07 s |
+| [`claim-6-exact-galaxy-tensors`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/audit/claim-6-exact-galaxy-tensors) | `norm=True` ambiguity sibling | Failed remaining-order gate | 75.03 s |
+| [`claim-6-released-default`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/audit/claim-6-released-default) | Exact author tensors, released default | VERIFIED | 41.00 s |
+| [`claim-5-release-completeness`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/audit/claim-5-release-completeness) | Pinned release audit | BLOCKED | 39.47 s |
+| [`claim-5-preconditioned-hmc`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-preconditioned-hmc) | Exact-MH HMC profile | Rejected convergence gate | 29m03s HF CPU |
+| [`claim-5-affine-ensemble`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-affine-ensemble) | Affine ensemble profile | Rejected convergence gate | 20m04s HF CPU |
+| [`claim-5-adaptive-importance`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-adaptive-importance) | Adaptive importance profile | Rejected ESS/weight gate | 4m29s HF CPU |
+| [`claim-5-long-affine`](https://github.com/MachineLearning-Nerd/icml26-mira-score/tree/experiment/claim-5-long-affine) | Extended affine profile | Rejected convergence gate | 41m11s HF CPU |
 
 Terminal evidence was regenerated on local Apple-arm CPU. The Claim 5 sampler
 audit consumed 94m47s of HF `cpu-upgrade`; the orchestration logs did not expose

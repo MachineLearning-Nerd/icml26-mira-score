@@ -1,28 +1,179 @@
 {
   "artifacts": {
-    "bayes_factor_audit.json": "36eba1470cf77e5e4af84c9a10be860237d1fd62a68690f76a08a65b4759dc14",
-    "claim_verification.json": "377a08cdb843d6ed19dc7afef7f94175207f6883af812222b54daf391dbc446a",
-    "claims_1_2.json": "aabe518ba8ac5b3e824899844d3896526fbf57e5f2e6ccdb44122cbd45bc14f5",
-    "full_gmm_aggregate.json": "00ffe3e6504513c5c72ffd1f0f274c58d3c68bada95da1ac7c26c4522b6cd88e",
-    "source_audit.json": "aa1380a23b7423ae05a3bc12be6902d29e2f73958a2faadf01b46bb8032ca026",
-    "test_results.json": "27a7e1abc186f8cfe932eca27cdecb53baee4db20a8e961cadc794e0f13e16bd"
+    ".openresearch/artifacts/campaign_verdicts.json": "9d0c6b31b1e42dde3a84e1d8d150a95e37429571fa6e19ac04997a70643efe94",
+    ".openresearch/artifacts/claim_4/EVAL.md": "f03563ff9f9e615af60f2ccf37190c75f370e829c9831a3b704c36b2dcccefbd",
+    ".openresearch/artifacts/claim_4/claim_contract.json": "6a7e5366846e20ea39b443771701c8e4b5718b32d9d10744f70bf80d0e0593a7",
+    ".openresearch/artifacts/claim_4/environment.json": "ca6d4af7b6c73fc84fbc1362db02209c52c4a7e8b6243a95b5dc4a9eae4ab45c",
+    ".openresearch/artifacts/claim_4/independent_checker_output.json": "059d69221cc06b7b9589ba0ca13e99c1471cad1d0c55d0d880a5cef9fe114147",
+    ".openresearch/artifacts/claim_4/limitations_and_deviations.md": "0b1f265acff43dcf13abe3969c08008d2b5a95a9d39b706c9420a6bcc494f335",
+    ".openresearch/artifacts/claim_4/method.md": "aa8c0133859764f4dda86786451af2ebe352754750db9a850f9f2d211cfa6cd8",
+    ".openresearch/artifacts/claim_4/negative_control_output.json": "7874343a60f838f829afb0fd188ee75666fd8465efb7112b41d782bc853e6101",
+    ".openresearch/artifacts/claim_4/raw_exact_results.json": "2c012f11b5a1337ff5c89eed05cf17f36a6666705b581d5123758a5a3e89b7ff",
+    ".openresearch/artifacts/claim_4/source_audit.md": "4a8e83ed7e3f941b7dd740e1f41ec5759d0dbce7d4f849883f1d377cfda3bf36",
+    ".openresearch/artifacts/claim_4/verifier_output.json": "1210acad9f5537f50181e83bb00e0eb4b91b829bd2bf88e67ac67219b23c0637",
+    ".openresearch/artifacts/claim_5/EVAL.md": "40f781e0b8c16187d08d58c2b694da07f3009d8302f71e79fe0e1f5e36ec1cad",
+    ".openresearch/artifacts/claim_5/claim_contract.json": "54079383f1c78482f9e8a1a9e3e32650a5813732dfa5ada014a6998d7cdbeef1",
+    ".openresearch/artifacts/claim_5/environment.json": "ff55df6119dde85afcfc6b93ebb3ddd99324f1c8c3a5177c81471baaaabe9604",
+    ".openresearch/artifacts/claim_5/independent_checker_output.json": "94525f2a92efd70f8db9d9796ce99b0a9252b5854a06b81008c09d5f80fc8696",
+    ".openresearch/artifacts/claim_5/limitations_and_deviations.md": "58b914af7bc7be718cce18f851b18bec66f325997288df6bd3aa35080c1e5f5a",
+    ".openresearch/artifacts/claim_5/method.md": "49532b6e123cb8c486905b5d78af83c53d3fdc092c3f88cc2a5e4cb4dc2ca4ec",
+    ".openresearch/artifacts/claim_5/negative_control_output.json": "b93541138aa23323c678496a55d943c85ebaf3124c57a9de73f29fa532138240",
+    ".openresearch/artifacts/claim_5/raw_release_audit.json": "f1e08687d2841bd46b547a5e60403de01719170f3715120f41f886eae39c599d",
+    ".openresearch/artifacts/claim_5/release_tree_manifest.json": "9322ab10bbfc042e9508fe0dfd9735dd3943323942bdbc30a69d028e46dfe81f",
+    ".openresearch/artifacts/claim_5/source_audit.md": "24841535a5b970553cee6f5665cf753744403e2afb4fc7bedc925370e3ad2c99",
+    ".openresearch/artifacts/claim_5/verifier_output.json": "efae7b3520c310ccb7466cadd8db3f05d86dfd9f12920717939d74110ffc6b1f",
+    ".openresearch/artifacts/claim_6/EVAL.md": "8d5703f16e9412a279b9e0976a8bd82bad4c4ae97a6e007a81ef2bd4c5305fa3",
+    ".openresearch/artifacts/claim_6/claim_contract.json": "6fd822c779421d4c1366fcf5af3bfe45ff9fb7a7355c61e2cc9ad855481508af",
+    ".openresearch/artifacts/claim_6/data_manifest.json": "ed89de06a95905f4211f1f887d2db6092bc5a85dd202acbf75c50a3bee5b4773",
+    ".openresearch/artifacts/claim_6/environment.json": "2966e5d7fffe528e98d81bb708c0eae80f97f9bd64b24e618f06ef5537282a79",
+    ".openresearch/artifacts/claim_6/implementation_parity.json": "41b6c2a4f517609ac80212993f20583de3c5dba9a99c45a39a3a671d70c5cad3",
+    ".openresearch/artifacts/claim_6/independent_checker_output.json": "76f6f44519a2ae788ba8a3d47b18f19256bedb138646d943c3c8f9f5b7118b37",
+    ".openresearch/artifacts/claim_6/limitations_and_deviations.md": "1a49f1bcbd827a338b3dcdc94c4e111c52b619e3d6625dcf8c82ef02f69068c5",
+    ".openresearch/artifacts/claim_6/method.md": "e57b7ee039ed4b93be30dec63762ebb9a52d8a7897888250560292f3122f217f",
+    ".openresearch/artifacts/claim_6/negative_control_output.json": "2f711550953ef0b272a134370d1ca01c7287e36395283d386cdf426ddc83519c",
+    ".openresearch/artifacts/claim_6/raw_per_region_truth.csv": "d131f76c774939fec5c98aad9d9e1d9e91eebff407d15d2da0bde2a065e04f02",
+    ".openresearch/artifacts/claim_6/raw_summary.json": "fcd961feb6ca2e1bee69573259f81497677530587f90cee927c9f341f8a3033a",
+    ".openresearch/artifacts/claim_6/source_audit.md": "a926cd4ad23e5badf084df0a5e8379f80af6d491cbdeae15563d6f7e899e0cfc",
+    ".openresearch/artifacts/claim_6/verifier_output.json": "f9ecf5292a3bc6dd05d292cd03420f5722a5f6b30cdee7cf5fd4d38082c26462",
+    "README.md": "071c968a0c03261ad3d112423adb0681c3a852e8378712e50f3adc27e56440fd",
+    "STATUS.md": "1df0d4858cf0df6f47c9fee080e8a077dbf00b3f5a9a2bf9d5b43ec5748cd94f",
+    "docs/BRANCH_AUDIT.md": "0f5da70c06ae9ae91705742afb11c9a9e5e4a8a0ccc0a1459c3d95af6b16d0ff",
+    "docs/EVIDENCE.md": "456d0cb1e0f4d1792cc68096ab937d7f2a0ef8edb859e5a2cc7149eb3af77a5e",
+    "docs/GATE_READY.md": "03631097afa66e75e164bcf7ee12a01657531ec9f7f17cb9d62b5aeeb1826092",
+    "docs/PUBLICATION_GATE.md": "f9a849d962660fdd7a39782c387db78b7e0a4fce8c96360ae40c333da7908924",
+    "docs/SOURCE_AUDIT.md": "721713aba2db2b7ecb5968ce1eba3f03118262de3e8d9c3959c6871e320a4b1b",
+    "docs/SOURCE_MANIFEST.md": "7e811781a8227333c62e37ee62411de0600dae2f1f12fb91a7223dc53422b648",
+    "docs/arxiv_source.tar": "93f93308136b7078018639dd75ab58d977994817e2cda7946c96477a3240a184",
+    "docs/primary.pdf": "430adb66f9a8c8b4b9db5f868e5bf65aab423d1d05e26873f71718b443b03419",
+    "docs/source_pins.json": "4ffe18dcc6ad529c3d9580a59b44dfcc91c656e46d50dd5527d36a301fc78f35",
+    "outputs/README.md": "b7cfed166feeb16e761e5ba05a2492e6c4c5db2041a1a9ce7cbf8fa985c67466",
+    "outputs/bayes_factor_audit.json": "6aa995a1d603561af5363146f0dba923341d3e76270279ab53fe81f3a793c904",
+    "outputs/claim_verification.json": "1a67df8a4bdaab865626166dc37cd3736184e899d3a31895ba734ab29c54d88f",
+    "outputs/claims_1_2.json": "aabe518ba8ac5b3e824899844d3896526fbf57e5f2e6ccdb44122cbd45bc14f5",
+    "outputs/full_gmm_aggregate.json": "00ffe3e6504513c5c72ffd1f0f274c58d3c68bada95da1ac7c26c4522b6cd88e",
+    "outputs/source_audit.json": "aa1380a23b7423ae05a3bc12be6902d29e2f73958a2faadf01b46bb8032ca026",
+    "outputs/test_results.json": "483bd8d7d450d05e87c6c4f8272558fe010e33826fa2699a54b1523b7dce157e",
+    "release/publication_approval.json": "555b61257ba7ceaade5043b95e3e8dad6eec71bc38727601a6417a6128b98080",
+    "release/publication_receipt.json": "2f23728c2149ebfe52278ba0152950c4473fdbb87343bd30e63ca64abadc5b88",
+    "release/release_gate.json": "103c6abf82826b30d5d89e8d1c40b36d527fc85ebf991f4abe67ad957fc3ea42",
+    "reports/claim5-three-approach/report.md": "aa80ab6778299d77855098492d99f3e66ae604b83b2ad84754b382f30f6dcdaf",
+    "reports/mira-reproduction/report.md": "5ab34e06a708653cc2c21190f608e7a53ed24cb0389d33e01f4b175b04504280",
+    "repro/src/audit_sources.py": "356f6ff5cc257fb8a6d0a3839b7194116d6d6a71c980f44f2301948995f532c3",
+    "repro/src/build_evidence_bundle.py": "b784cd9ef7de0169b7ab8e81c768cafaec4a10acababd488143091fe440a23ca",
+    "repro/src/build_reproduction_bundle.py": "eee2b42aa5676bee082b04a2fa54a311fdcc768c4f17e79f2813a2596d049aa9",
+    "repro/src/log_bundle_artifact.py": "858831a8ee6554878ba10cadb6c19da6e34bd5682775566491af6173d8833b87",
+    "repro/src/run_tests.py": "49d6c02519e0d84469fafbcfdf46e18c0ec9773ffd53f200a4568641f334dde4",
+    "repro/src/verify_campaign.py": "1b692518e4436ee4288c382e846b869f3c624bde43388c66c0e8f6e236f270ca",
+    "repro/src/verify_claims.py": "304d5210a714fe2958306370183b5a6037ea0041030dda302fd42b9ac18f3ee5",
+    "repro/tests/test_claim4_lower_bound.py": "aa586a1602808529497b316f5939ad19500871f44e883e63b324dc6ec8977514",
+    "repro/tests/test_claim5_release_audit.py": "951212fc60cb1fd1a9d34d33bce86dbff6d8c5e74840dd108aa847436b7d1a43",
+    "repro/tests/test_claim6_galaxy.py": "3c67d956041077e31d774910ee0c27add5eb75e8a87bf84d0f5c87bdab4a09e3",
+    "repro/tests/test_claim_verification.py": "28b1aa3515ee6f68dd14c6e96f563af7d3b37f7a6bb50841e17a0123f6229039",
+    "repro/tests/test_source_audit.py": "de40d9d7b5c81b8fcdd488f3420cf47c51b6464f9c08ec432e981b2b45015aa1",
+    "upstream/src/mira_score/mira.py": "8d66cc027316fcfc7e12a127a0c00639cba9db8b93eb92f0675b65b7b491c319"
   },
-  "claim_count": 3,
-  "earned_points": 6,
-  "full_gmm_readbacks": {
-    "gmm_bayes_factor.json": "daee3e6c2678a4cc6914927294baaff41496629431dd896f3a26cfaa606a8b93",
-    "seed-260502015.json": "be6effd73cfe6f7a39ade66f7f2a28ceae2751718c544332a6aae9b40e73fffc",
-    "seed-260502016.json": "8966d3816a1fc9fcb779034e0e1eab50838274a17cebc0bcac3f71eee72a5608",
-    "seed-260502017.json": "2be69c9d3cbab9f09a2c62186ce36f540d332ab28ca2e5b83306090ca21760a3",
-    "seed-260502018.json": "14a565f9efb0920d37834cd59fa37ae65212ae99f5f4f07b32fa4d71c5c7dac8"
+  "claim_summary": {
+    "C1": {
+      "maximum_mean_delta": 0.0,
+      "official_implementation_commit": "c57487198ac30711783b78ac2af6a76758544483",
+      "producer": "repro/src/audit_sources.py + repro/src/verify_claims.py",
+      "standard_deviation_delta": 2.2351741790771484e-08,
+      "status": "VERIFIED_SCOPED"
+    },
+    "C2": {
+      "finite_null_n": 5000,
+      "mean_error": 6.664001066236658e-05,
+      "producer": "repro/src/null_law.py + repro/src/verify_claims.py",
+      "status": "VERIFIED_SCOPED",
+      "variance_error": 1.1111109334750735e-05
+    },
+    "C3": {
+      "all_absolute_shift_monotone": true,
+      "all_zero_shift_best": true,
+      "full_scale_readbacks": 5,
+      "nearest_shift_margin": 0.002172219753265381,
+      "nearest_shift_sem": 0.0002615565799389145,
+      "nearest_shift_sigma": 8.304970778302325,
+      "producer": "repro/src/gmm_full_protocol.py + repro/src/aggregate_full_gmm.py",
+      "status": "VERIFIED_SCOPED"
+    },
+    "C4": {
+      "independent_monotone_maps": 6435,
+      "negative_control_passed": true,
+      "paper_scale_cells": [
+        1,
+        64,
+        20000
+      ],
+      "producer": "repro/src/claim4_lower_bound.py + repro/src/check_claim4_independent.py",
+      "status": "VERIFIED_SCOPED",
+      "verifier_verdict": "VERIFIED"
+    },
+    "C5": {
+      "interpretation": "BLOCKED is not evidence that the scientific claim is false.",
+      "missing_requirements": [
+        "truth_parameters_L100_d13",
+        "four_posterior_sets_100x20000x13",
+        "mala_sampler_source_and_tuning",
+        "caustics_forward_model_source",
+        "all_fixed_forward_parameters",
+        "software_versions_and_random_seeds"
+      ],
+      "producer": "repro/src/claim5_release_audit.py + repro/src/claim5_mala_reconstruction.py",
+      "sampler_profiles_rejected": 3,
+      "status": "BLOCKED_MISSING_RELEASE_INPUTS",
+      "verifier_verdict": "BLOCKED"
+    },
+    "C6": {
+      "broken_pairing_negative_control_drop": 0.16475585937500004,
+      "maximum_absolute_paper_delta": 0.0685734375,
+      "observed_order_matches_paper": true,
+      "producer": "repro/src/claim6_galaxy_images.py + repro/src/check_claim6_independent.py",
+      "protocol": {
+        "L": 16,
+        "N": 64,
+        "dimensions": 12288,
+        "regions": 100
+      },
+      "status": "VERIFIED_SCOPED_NUMERIC_REFERENCE_DIVERGENCE",
+      "verifier_verdict": "VERIFIED"
+    }
   },
-  "gate": "FULL_GATE_READY",
-  "jobs": [
-    "https://huggingface.co/jobs/DineshAI/6a5de5e0d216bd6f3a2031f7",
-    "https://huggingface.co/jobs/DineshAI/6a5de7a9bee6ee1cf4ed22e1",
-    "https://huggingface.co/jobs/DineshAI/6a5de7a8bee6ee1cf4ed22dd",
-    "https://huggingface.co/jobs/DineshAI/6a5de7a9bee6ee1cf4ed22e2",
-    "https://huggingface.co/jobs/DineshAI/6a5de7a8bee6ee1cf4ed22df"
-  ],
-  "paper": "ra2t1V4nml"
+  "gate": "EVIDENCE_RELEASE_PASSED",
+  "paper": {
+    "arxiv_id": "2605.02014v1",
+    "authors": [
+      "Sammy Sharief",
+      "Justine Zeghal",
+      "Gabriel Missael Barco",
+      "Pablo Lemos",
+      "Yashar Hezaveh",
+      "Laurence Perreault-Levasseur"
+    ],
+    "openreview_id": "ra2t1V4nml",
+    "title": "MIRA: A Score for Conditional Distribution Accuracy and Model Comparison"
+  },
+  "provenance": {
+    "arxiv_source_sha256": "93f93308136b7078018639dd75ab58d977994817e2cda7946c96477a3240a184",
+    "official_commit": "c57487198ac30711783b78ac2af6a76758544483",
+    "official_repository": "https://github.com/SammyS15/mira-score",
+    "primary_pdf_sha256": "430adb66f9a8c8b4b9db5f868e5bf65aab423d1d05e26873f71718b443b03419"
+  },
+  "publication": {
+    "baseline_judged_score": "7/12",
+    "published_revision": "b5802ea9e9965404b48459f6425dcc680a2c7ea0",
+    "score_increase_claimed": false,
+    "target_space_id": "DineshAI/ra2t1V4nml"
+  },
+  "schema_version": 2,
+  "verification": {
+    "all_claims_complete": true,
+    "blocked_claims": 1,
+    "claim_count": 6,
+    "earned_points": 10,
+    "falsified_claims": 0,
+    "points_possible": 12,
+    "tests_passed": true,
+    "verified_claims": 5
+  }
 }

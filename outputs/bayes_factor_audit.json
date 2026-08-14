@@ -4,13 +4,13 @@
   "rows": [
     {
       "shift": -6,
-      "mean_density_ratio": 0.05106903985142708,
-      "mean_log_density_ratio": -17.984756469726562
+      "mean_density_ratio": 0.051069024950265884,
+      "mean_log_density_ratio": -17.98475456237793
     },
     {
       "shift": -3,
-      "mean_density_ratio": 0.9025017023086548,
-      "mean_log_density_ratio": -4.492377758026123
+      "mean_density_ratio": 0.9025023579597473,
+      "mean_log_density_ratio": -4.492377281188965
     },
     {
       "shift": 0,
@@ -19,12 +19,12 @@
     },
     {
       "shift": 3,
-      "mean_density_ratio": 0.9357865452766418,
-      "mean_log_density_ratio": -4.507622718811035
+      "mean_density_ratio": 0.9357860684394836,
+      "mean_log_density_ratio": -4.507623195648193
     },
     {
       "shift": 6,
-      "mean_density_ratio": 0.054085854440927505,
+      "mean_density_ratio": 0.05408582091331482,
       "mean_log_density_ratio": -18.015247344970703
     }
   ],

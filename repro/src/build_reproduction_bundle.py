@@ -13,6 +13,7 @@ OUT = ROOT / "outputs"
 INCLUDE = (
     "README.md",
     "STATUS.md",
+    "publication_gate.json",
     "pyproject.toml",
     "uv.lock",
     "poster_embed.html",
