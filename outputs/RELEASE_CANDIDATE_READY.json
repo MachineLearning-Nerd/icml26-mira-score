@@ -67,7 +67,7 @@
     }
   },
   "claim_verification_sha256": "1a67df8a4bdaab865626166dc37cd3736184e899d3a31895ba734ab29c54d88f",
-  "evidence_bundle_sha256": "edd3cbd740d10c4fc6692039ad686f3f21e8778b104fab5355768ba7ffb38d03",
+  "evidence_bundle_sha256": "e8bec2588aa710058fabe96b54310030a9973358c07fab41520c123700e567e6",
   "gate": {
     "evidence_release": "PASSED",
     "overall_status": "VERIFIED_SCOPED_WITH_BLOCKED_CLAIM",

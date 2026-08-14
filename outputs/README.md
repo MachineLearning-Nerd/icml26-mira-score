@@ -8,7 +8,7 @@
 - `evidence_bundle.json`: hash-addressed source, code, claim artifacts, reports, results, and receipt.
 - `publication_gate.json`: detailed root/output release gate.
 - `PUBLICATION_GATE_PASSED.json` and `RELEASE_CANDIDATE_READY.json`: compatibility copies of that gate.
-- `test_results.json`: nine-test regression result.
+- `test_results.json`: 15-test focused regression result.
 - `reproduction_bundle.zip`: portable source, reports, release candidate, code, and evidence archive.
 - `reproduction_bundle_manifest.json`: archive file count, size, and SHA-256.
 

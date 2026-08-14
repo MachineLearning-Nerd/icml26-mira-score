@@ -11,7 +11,7 @@ The release is internally complete because:
 - the source archive and PDF are pinned;
 - all six claims have terminal dispositions;
 - five claims are verified and Claim 5 is rigorously blocked rather than left unresolved;
-- the nine-test regression suite passes;
+- the 15-test focused regression suite passes;
 - the evidence bundle hashes source, code, claim artifacts, reports, results, and publication receipts; and
 - no external score increase is represented as a local result.
 
